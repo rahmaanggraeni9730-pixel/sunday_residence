@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunday Residence · Pengelolaan Kos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg: #f5f1e8;
+    --card: #fffdf8;
+    --ink: #1f2b25;
+    --muted: #66726b;
+    --line: #e2dccd;
+    --green: #2f6b57;
+    --green-dark: #245647;
+    --soft: #e6eee8;
+    --terra: #c4623a;
+    --terra-soft: #f6e4da;
+    --amber: #a86f12;
+    --amber-soft: #f6ecd4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Open Sans", system-ui, sans-serif; background-color: #e8eee2; color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; position: relative; min-height: 100vh; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(circle at 88% 6%, rgba(246,220,190,0.75) 0%, rgba(246,220,190,0) 38%), radial-gradient(circle at 6% 92%, rgba(190,216,200,0.7) 0%, rgba(190,216,200,0) 42%), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%20viewBox%3D%270%200%20260%20260%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%232f6b57%27%20stroke-width%3D%271.4%27%20stroke-linecap%3D%27round%27%20opacity%3D%270.09%27%3E%3Cpath%20d%3D%27M40%2058%20C62%2036%2092%2040%20104%2062%20C86%2084%2056%2084%2040%2058%20Z%27/%3E%3Cpath%20d%3D%27M44%2060%20C62%2058%2080%2066%2098%2060%27/%3E%3Cpath%20d%3D%27M170%20150%20C190%20128%20220%20132%20232%20154%20C214%20176%20184%20174%20170%20150%20Z%27/%3E%3Cpath%20d%3D%27M174%20152%20C192%20150%20210%20158%20228%20152%27/%3E%3Cpath%20d%3D%27M118%20200%20C130%20184%20150%20186%20158%20200%20C146%20216%20126%20216%20118%20200%20Z%27/%3E%3Ccircle%20cx%3D%27206%27%20cy%3D%2744%27%20r%3D%273%27%20fill%3D%27%23c4623a%27%20stroke%3D%27none%27%20opacity%3D%270.5%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%27212%27%20r%3D%272.5%27%20fill%3D%27%232f6b57%27%20stroke%3D%27none%27%20opacity%3D%270.5%27/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, 260px 260px; }
+  main, footer { position: relative; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .display { font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(250,248,242,0.94); box-shadow: 0 1px 0 rgba(47,107,87,0.08); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .logo { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 20px; color: var(--green); }
+  .logo span { color: var(--ink); }
+  nav ul { display: flex; gap: 6px; list-style: none; }
+  nav ul a { display: block; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); background: var(--soft); }
+  nav ul a.active { color: var(--green); background: var(--soft); }
+
+  /* Buttons + fields */
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 10px; border: 0; cursor: pointer; background: var(--green); color: #fff; font: 700 15px "Open Sans", sans-serif; }
+  .btn:hover { background: var(--green-dark); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--green); border: 1px solid var(--green); }
+  .btn-ghost:hover { background: var(--soft); }
+  .btn-sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+  .btn-block { width: 100%; margin-top: 8px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .field input, .field select { width: 100%; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 400 15px "Open Sans", sans-serif; outline: none; }
+  .field input:focus, .field select:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--soft); }
+  .field .hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .msg { margin-top: 14px; font-size: 14px; min-height: 20px; }
+  .msg.err { color: var(--terra); }
+  .msg.ok { color: var(--green); }
+  .hidden { display: none !important; }
+
+  /* Page sections */
+  .page-head { padding: 56px 0 36px; }
+  .page-head h1 { font-size: clamp(40px, 5.5vw, 64px); margin-top: 10px; }
+  .page-head p { color: var(--muted); max-width: 560px; margin-top: 12px; }
+  .crumbs { font-size: 13px; color: var(--muted); }
+  .crumbs a:hover { color: var(--green); }
+
+  /* Home */
+  .hero { padding: 72px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(42px, 6vw, 72px); margin: 14px 0 20px; }
+  .hero h1 em { font-style: normal; color: var(--terra); }
+  .hero p.lead { font-size: 17px; color: var(--muted); max-width: 480px; margin-bottom: 32px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .glance { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+  .glance h3 { font-size: 18px; margin-bottom: 18px; }
+  .glance .row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .glance .row:last-of-type { border-bottom: 0; }
+  .glance .row span { color: var(--muted); font-size: 14px; }
+  .glance .row b { font-family: "Montserrat", sans-serif; font-size: 28px; color: var(--green); }
+  .glance .note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+  section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .feature .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--green); display: grid; place-items: center; font-family: "Montserrat", sans-serif; font-weight: 800; margin-bottom: 18px; }
+  .feature:nth-child(2) .ico { background: var(--terra-soft); color: var(--terra); }
+  .feature:nth-child(3) .ico { background: var(--amber-soft); color: var(--amber); }
+  .feature h3 { font-size: 18px; margin-bottom: 8px; }
+  .feature p { color: var(--muted); font-size: 15px; }
+
+  /* Rooms */
+  .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .room { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; }
+  .room-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .room h3 { font-size: 26px; }
+  .room .floor { font-size: 13px; color: var(--muted); }
+  .room .price { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 22px; margin: 18px 0 4px; }
+  .room .price small { font: 400 13px "Open Sans", sans-serif; color: var(--muted); }
+  .room .facil { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .room .btn { margin-top: auto; }
+  .room .btn:disabled { background: var(--line); color: var(--muted); opacity: 1; }
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .tag.free { background: var(--soft); color: var(--green); }
+  .tag.full { background: var(--terra-soft); color: var(--terra); }
+  .tag.wait { background: var(--amber-soft); color: var(--amber); }
+  .tag.paid { background: var(--soft); color: var(--green); }
+  .tag.idle { background: #ece8dd; color: var(--muted); }
+
+  /* Forms */
+  .card-form { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px; max-width: 720px; }
+  .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: start; }
+  .side-note { color: var(--muted); font-size: 15px; }
+  .side-note h3 { color: var(--ink); font-size: 18px; margin-bottom: 12px; }
+  .side-note ol { padding-left: 20px; margin-top: 10px; }
+  .side-note li { margin-bottom: 8px; }
+  .done { text-align: center; padding: 28px 8px; }
+  .done h2 { font-size: 30px; color: var(--green); margin-bottom: 12px; }
+  .done p { color: var(--muted); margin-bottom: 22px; }
+  .price-line { background: var(--soft); border-radius: 12px; padding: 14px 16px; font-size: 14px; margin-bottom: 18px; color: var(--green-dark); }
+  .price-line b { font-family: "Montserrat", sans-serif; }
+
+  /* Admin */
+  .login { max-width: 420px; margin: 64px auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 36px; }
+  .login h2 { font-size: 30px; margin: 10px 0 8px; }
+  .login > p { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+  .admin-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 48px 0 28px; }
+  .admin-top h1 { font-size: clamp(34px, 4.5vw, 52px); margin-top: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .stat .n { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 30px; color: var(--green); line-height: 1.1; }
+  .stat .l { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow-x: auto; margin-bottom: 36px; }
+  .panel-head { padding: 20px 22px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .panel-head h2 { font-size: 20px; }
+  .panel-head p { font-size: 13px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 14px 22px; text-align: left; border-top: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; border-top: 0; }
+  td .btn { margin-right: 6px; }
+  .empty { text-align: center; color: var(--muted); padding: 32px 22px; }
+  .link-out { color: var(--green); font-weight: 600; }
+  .footnote { font-size: 13px; color: var(--muted); margin-top: -12px; margin-bottom: 36px; }
+
+  footer { border-top: 1px solid var(--line); background: rgba(250,248,242,0.6); padding: 28px 0; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .split { grid-template-columns: 1fr; gap: 36px; }
+    .features, .rooms { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    nav ul a { padding: 6px 9px; font-size: 13px; }
+    nav .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+    .features, .rooms { grid-template-columns: 1fr; }
+    .row2 { grid-template-columns: 1fr; }
+    .card-form { padding: 22px; }
+    .stats { grid-template-columns: 1fr; }
+  }
+</style>
+ <style>@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Regular.369ccf568a8cbe14eb72e3a9.325651f1111659cbaa0ee104bce3f541.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Regular.369ccf568a8cbe14eb72e3a9.6b9d023de18f34fc3bcdc33c5fb2e6e3.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Regular.369ccf568a8cbe14eb72e3a9.096a430072d5fb09d0306e7e991ef980.ttf') format('opentype');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Italic.ae4e0a2958136de268be7404f.ba32208f5beb64f12ef0f027b0aa7b8f.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Italic.ae4e0a2958136de268be7404f.3e99bf0a12deecde8f2abf6d953bdbb2.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Italic.ae4e0a2958136de268be7404f.81401c13173b9ba1a45830159b43e2b6.ttf') format('opentype');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Bold.e887d15258fd7a21b80723d2c98.57532649ffd83cbc0c6c560d8880b5a9.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Bold.e887d15258fd7a21b80723d2c98.5bb1d15a5bc017023bfbba206c91ac41.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Bold.e887d15258fd7a21b80723d2c98.9fbd443121b4d578c9c9e2251710ead9.ttf') format('opentype');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-BoldItalic.3211ac48574825cea5313.1cf20a332bb5fa921b7062b605d9386b.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-BoldItalic.3211ac48574825cea5313.9e29cd029cef546d339b18bb3fbb0b1b.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-BoldItalic.3211ac48574825cea5313.84a2bc9ae0f56e35747af7a1e912e3a7.ttf') format('opentype');font-weight:700;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraBold.d77e3b2de4fe9805723306.580d73e66ecb72836c076f7a56bd21cd.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraBold.d77e3b2de4fe9805723306.f6ded26a4b1146ac276de900b62b0f8a.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraBold.d77e3b2de4fe9805723306.7395bd2f761a929027ec5ab757415936.ttf') format('opentype');font-weight:800;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraBoldItalic.8d96e341e83739fc.4c478d46f16ac63b8814bb4454187a3e.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraBoldItalic.8d96e341e83739fc.e20fdb7cb5e188f3d30846527c0d4b9a.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraBoldItalic.8d96e341e83739fc.46b6caeda19cfc04ae1e29791cd84b17.ttf') format('opentype');font-weight:800;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Black.d87e3bba078b4fffa331a10033.4d54c91165acb22f3119c5daf01989b6.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Black.d87e3bba078b4fffa331a10033.4209ce81ab967bbbbbf14e22f827bfc7.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Black.d87e3bba078b4fffa331a10033.232e3ab38172c275860109e6fdf34c5d.ttf') format('opentype');font-weight:900;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-BlackItalic.e5f9e24a1a78c787b740.40d2ed8c32cb27fcee113f357cd026d8.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-BlackItalic.e5f9e24a1a78c787b740.c16d0407402e233f5187ae972bc5dba1.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-BlackItalic.e5f9e24a1a78c787b740.30b32b024467cd5292a8313ec0ecc069.ttf') format('opentype');font-weight:900;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-MediumItalic.14e66eb94a6ffc93036.f1a73c1fc2744c098f7ea57186243d56.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-MediumItalic.14e66eb94a6ffc93036.849dbe9de4b1f3d32ca5b3ac726d864d.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-MediumItalic.14e66eb94a6ffc93036.74e16a74f4bfe4f3fe1a99458eee091d.ttf') format('opentype');font-weight:500;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Medium.3e5b92bf15bc402148dbb23d9.b79740772ac87fd53b27808583c444a0.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Medium.3e5b92bf15bc402148dbb23d9.41f9eebc4cc276f04ea9ee198b122d43.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Medium.3e5b92bf15bc402148dbb23d9.cc49b94eb9efaa9934b890811145c6a6.ttf') format('opentype');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-SemiBold.e176af942927f9b15d9f3a2.668e204ecea8e06c27fb74af58a48107.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-SemiBold.e176af942927f9b15d9f3a2.63f8efcdcea6accfcd6a10149957772b.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-SemiBold.e176af942927f9b15d9f3a2.5f6167ab7cf58e7610a53fdda5366c3d.ttf') format('opentype');font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-SemiBoldItalic.75241f3ba2a3304f4.ba4a8b8af299bfd725ccfa4b44a5a262.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-SemiBoldItalic.75241f3ba2a3304f4.af5f8d4236b19851c429080c2c999e18.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-SemiBoldItalic.75241f3ba2a3304f4.94151fa7ae0f3fe9c179eebb6fdfde1c.ttf') format('opentype');font-weight:600;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ThinItalic.c5652ccc446506e4e5845.5905bc789fc21caf82fbdd333c500130.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ThinItalic.c5652ccc446506e4e5845.a957dc12421717f934f5e86d4e0aa9f6.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ThinItalic.c5652ccc446506e4e5845.b60e9e497aa1c841cfcbac4dff5ca5cd.ttf') format('opentype');font-weight:250;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Thin.1340f8e1b124f9ab27e611b93f2.cf602bf421f390c8e2f000174c51e331.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Thin.1340f8e1b124f9ab27e611b93f2.8a9761d3890397adb358b54349b01bc3.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Thin.1340f8e1b124f9ab27e611b93f2.8236e22434ed43a8391b239c332bf0ef.ttf') format('opentype');font-weight:250;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Light.2b8b9d9acad7751b79c28fbc36.402fd6ca427ccc7a7e69904c83b73716.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Light.2b8b9d9acad7751b79c28fbc36.68df4b850b912cd7b4819d274eb2e791.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-Light.2b8b9d9acad7751b79c28fbc36.e8e1bcfca60e463711c7af450d633115.ttf') format('opentype');font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-LightItalic.8304c0b328515ac01a90.c2aedaa13f13befccb85dc5247d79319.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-LightItalic.8304c0b328515ac01a90.31d82dda7751daf768e7d7c02a7cd886.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-LightItalic.8304c0b328515ac01a90.b1d7f12edd37818f6a4f0db6f2f02bcf.ttf') format('opentype');font-weight:300;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraLight12572824154124626279.0e4f5092a8164f94a696d942cc989ff7.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraLight12572824154124626279.c2fac669d316f78597ee4539909b18c9.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraLight12572824154124626279.6ff2268a64fd1f3fde83068adca140c4.ttf') format('opentype');font-weight:275;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJjbTu24,1';src:url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraLightItalic1288843203495235.59629bda565b78a6ae5542e65ff8396d.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraLightItalic1288843203495235.510ff470c28d0badbda75a635b934e14.woff') format('woff'),url('https://font-public.canva.com/YAFdJjbTu24/0/Poppins-ExtraLightItalic1288843203495235.630b4775d7faebcfa89ae51f49a94cbd.ttf') format('opentype');font-weight:275;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Regular.b1c97ca3ccb1538ad290d.881b8da5ad9b82b143ab37dcdf069c4c.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Regular.0a32c4953a7e6c3caf154.0a32c4953a7e6c3caf15493b72c6360c.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Regular.b1c97ca3ccb1538ad290d.b1c97ca3ccb1538ad290ddc7fb9e5999.ttf') format('opentype');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Italic.9041417ec1323314c149c4.e8e51b9875286101e41224d1f8f57146.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Italic.0468cdc85861810d23078b.0468cdc85861810d23078b45771cb1b8.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Italic.9041417ec1323314c149c4.9041417ec1323314c149c4f6bbf88121.ttf') format('opentype');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Medium.a9d5fbd6b24346eeda92d8.b13d468f88f904752a71651083120b9b.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Medium.00818a272fdcd2769626f0.00818a272fdcd2769626f05c2e492c62.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Medium.a9d5fbd6b24346eeda92d8.a9d5fbd6b24346eeda92d8a51cf86e87.ttf') format('opentype');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-MediumItalic.ae5b72f2e70498d9.2f9ca4e3b153c05839a1665e2deae5bd.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-MediumItalic.694774306b9ceb0c.694774306b9ceb0cb49db4b73f74fdc1.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-MediumItalic.ae5b72f2e70498d9.ae5b72f2e70498d9863bbac20f394f95.ttf') format('opentype');font-weight:500;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraBold.7917a92969312cfb134.5da2f7e7b5289e2ae1f44d0ac2886371.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraBold.ab98d99bce789bc2046.ab98d99bce789bc204683d16684abbf5.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraBold.7917a92969312cfb134.7917a92969312cfb134ed6bb05f529e9.ttf') format('opentype');font-weight:800;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraBoldItalic.d0373ff7aec70.b76554414c3fa738aad9e680f54c765d.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraBoldItalic.fcc8aa42bb583.fcc8aa42bb58382851c5fd4a114515d3.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraBoldItalic.d0373ff7aec70.d0373ff7aec705a42d0bba1ee99f1e0c.ttf') format('opentype');font-weight:800;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Black.1f69958a569d3eeb4829437.5c07b773952ecd9eb4715de302811a45.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Black.c7c8a0184ce5039cf10c7bc.c7c8a0184ce5039cf10c7bc8d3d02f0b.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Black.1f69958a569d3eeb4829437.1f69958a569d3eeb482943701f7885ad.ttf') format('opentype');font-weight:900;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-BlackItalic.b0418375225ecfb84.82e327672f883fc5445ed4de237127fd.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-BlackItalic.8f215798a5e3d0005.8f215798a5e3d000504ee16239d6fcb4.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-BlackItalic.b0418375225ecfb84.b0418375225ecfb84fa1f80024153f9d.ttf') format('opentype');font-weight:900;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraLight.e5f668e77279a41232.b09eaaf9341f54a150766b674dd4dd66.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraLight.d5b0c0459cd9d16790.d5b0c0459cd9d16790dfe8f5853bfdec.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraLight.e5f668e77279a41232.e5f668e77279a412325cd05d4886868b.ttf') format('opentype');font-weight:275;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraLightItalic.2e58571a5552.c076bd8c37058ebdedabdda5c2d6b111.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraLightItalic.61929887c94a.61929887c94aa736929ea9fb84af8055.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ExtraLightItalic.2e58571a5552.2e58571a555277022b10cea604f06ad8.ttf') format('opentype');font-weight:275;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Light.0e307add03dade7539d0c10.9f211f1e580dd0c34c98242b67b454a1.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Light.4888807284d435dcf615005.4888807284d435dcf61500504e501f5e.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Light.0e307add03dade7539d0c10.0e307add03dade7539d0c10f9dca69ea.ttf') format('opentype');font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-LightItalic.ffcb10da6ceaf8d98.2ffd130498e37c9f925c671e0342f1e6.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-LightItalic.bae805f8cd20d871c.bae805f8cd20d871c380c3301582cd75.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-LightItalic.ffcb10da6ceaf8d98.ffcb10da6ceaf8d98248a02abae140a0.ttf') format('opentype');font-weight:300;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-SemiBold.c9710b28cd6952581b6d.10bae089b2dee90878d1d146921cad11.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-SemiBold.768d1119240ee1d60f5c.768d1119240ee1d60f5c980bff24573e.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-SemiBold.c9710b28cd6952581b6d.c9710b28cd6952581b6d553568aea8a2.ttf') format('opentype');font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-SemiBoldItalic.dfac44e926a3ac.5300a700676e268371e3693408559b01.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-SemiBoldItalic.df2aecb5cacf0d.df2aecb5cacf0dc797b61091b129dd7e.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-SemiBoldItalic.dfac44e926a3ac.dfac44e926a3ac164ade25da72f56b1c.ttf') format('opentype');font-weight:600;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Bold.541101364a6cca2fe958b78e.527cd5a6be21d4e008281f52ae03e6de.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Bold.5b48b96bb011aab3cdebe555.5b48b96bb011aab3cdebe5552b3091c2.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Bold.541101364a6cca2fe958b78e.541101364a6cca2fe958b78ebee36bb3.ttf') format('opentype');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-BoldItalic.2685c0048a0abbcece.ccfa3463500b1d2425324b3a1a304119.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-BoldItalic.55152f917912ddcdf4.55152f917912ddcdf412bdbe0674b594.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-BoldItalic.2685c0048a0abbcece.2685c0048a0abbcece8a75b2e206563d.ttf') format('opentype');font-weight:700;font-style:italic;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Thin.112b7f7a89b95431822667a3.b9d3823184fbb6d5a9d5804d114b70ba.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Thin.b4fabce4bc45385c931785b0.b4fabce4bc45385c931785b0e89c5257.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-Thin.112b7f7a89b95431822667a3.112b7f7a89b95431822667a3183af712.ttf') format('opentype');font-weight:250;font-style:normal;font-display:swap}@font-face{font-family:'YAFdtQi73Xs,0';src:url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ThinItalic.e8ec302a2d98e67c12.b33f6386bd461ec492dd56577e13136c.woff2') format('woff2'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ThinItalic.8b8a46aaa8e591b3fb.8b8a46aaa8e591b3fb8cfb8da7e760e9.woff') format('woff'),url('https://font-public.canva.com/YAFdtQi73Xs/0/Montserrat-ThinItalic.e8ec302a2d98e67c12.e8ec302a2d98e67c12965a1a3e394a47.ttf') format('opentype');font-weight:250;font-style:italic;font-display:swap}</style></head>
+ <body>
+  <nav>
+   <div class="wrap">
+    <a href="#/" class="logo" style="color:#2f6b57">KosSunday Residence</a>
+    <ul>
+     <li><a href="#/" data-nav="/">Beranda</a></li>
+     <li><a href="#/kamar" data-nav="/kamar">Kamar</a></li>
+     <li><a href="#/sewa" data-nav="/sewa">Sewa</a></li>
+     <li><a href="#/bayar" data-nav="/bayar">Bayar Sewa</a></li>
+     <li><a href="#/akun" data-nav="/akun">Akun</a></li>
+     <li><a href="#/admin" data-nav="/admin">Admin</a></li>
+    </ul>
+   </div>
+  </nav>
+  <main id="app"></main>
+  <footer>
+   <div class="wrap">
+    <span>© 2026 Sunday Residence · Versi demo</span> <span>Jl. cendana No. 12, Tangerang Selatan · Hubungi pengelola lewat WhatsApp</span>
+   </div>
+  </footer>
+
+  <!-- Penyimpanan demo: data disimpan di browser perangkat ini (localStorage). -->
+  <script>
+  (() => {
+    const STORAGE_KEY = "sundayResidenceRecords_v1";
+    const readRecords = () => {
+      try {
+        const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(value) ? value : [];
+      } catch (_) { return []; }
+    };
+    let listener = null;
+    const publish = () => {
+      if (listener && typeof listener.onDataChanged === "function") {
+        listener.onDataChanged(readRecords());
+      }
+    };
+    window.dataSdk = {
+      async init(handler) {
+        listener = handler;
+        publish();
+        return { isOk: true };
+      },
+      async create(record) {
+        try {
+          const rows = readRecords();
+          rows.push({ ...record, __backendId: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2) });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+          publish();
+          return { isOk: true };
+        } catch (error) {
+          console.error("Gagal menyimpan data:", error);
+          return { isOk: false };
+        }
+      },
+      async update(updatedRecord) {
+        try {
+          const rows = readRecords();
+          const index = rows.findIndex(row => row.__backendId === updatedRecord.__backendId);
+          if (index < 0) return { isOk: false };
+          rows[index] = { ...updatedRecord };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+          publish();
+          return { isOk: true };
+        } catch (error) {
+          console.error("Gagal memperbarui data:", error);
+          return { isOk: false };
+        }
+      }
+    };
+    window.addEventListener("storage", event => {
+      if (event.key === STORAGE_KEY) publish();
+    });
+  })();
+  </script>
+
+  <script>
+(() => {
+  const app = document.getElementById("app");
+
+  /* ---------- Data ---------- */
+  const ROOMS = [
+    { no: "101", floor: "Lantai 1", price: 850000, size: "3 x 3 m", facil: "Kasur, lemari, kamar mandi luar" },
+    { no: "102", floor: "Lantai 1", price: 850000, size: "3 x 3 m", facil: "Kasur, lemari, kamar mandi luar" },
+    { no: "103", floor: "Lantai 1", price: 1000000, size: "3 x 4 m", facil: "Kasur, lemari, meja belajar, kamar mandi dalam" },
+    { no: "201", floor: "Lantai 2", price: 1000000, size: "3 x 4 m", facil: "Kasur, lemari, meja belajar, kamar mandi dalam" },
+    { no: "202", floor: "Lantai 2", price: 1200000, size: "4 x 4 m", facil: "Kasur queen, lemari, AC, kamar mandi dalam" },
+    { no: "203", floor: "Lantai 2", price: 1200000, size: "4 x 4 m", facil: "Kasur queen, lemari, AC, kamar mandi dalam" }
+  ];
+  const ADMIN = { email: "admin@kosanku.id", password: "admin123" };
+  const CUSTOMER = { email: "customer@kosanku.id", password: "customer123", name: "Budi Santoso", phone: "081234567890" };
+  const METHODS = ["Transfer BCA", "Transfer Mandiri", "QRIS", "Tunai"];
+
+  let records = [];
+  let lastJson = "";
+  let isAdmin = false;   // in memory only, resets on reload
+  let isCustomer = false;
+  let myKeys = [];      // created_at of requests sent from this customer account
+  let route = "/";
+
+  /* ---------- Helpers ---------- */
+  const pad = (n) => String(n).padStart(2, "0");
+  const todayISO = () => { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; };
+  const thisMonth = () => todayISO().slice(0, 7);
+  const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const monthLabel = (m) => m ? new Date(m + "-01T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" }) : "-";
+  const dateLabel = (iso) => iso ? new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "-";
+  const roomOf = (no) => ROOMS.find(r => r.no === no);
+  const isOccupied = (no) => records.some(r => r.kind === "sewa" && r.room === no && r.status === "aktif");
+  const occupiedCount = () => ROOMS.filter(r => isOccupied(r.no)).length;
+  const phoneOk = (p) => /^[0-9+\-\s]{9,20}$/.test(p);
+  const monthOk = (m) => /^\d{4}-\d{2}$/.test(m);
+
+  const STATUS_TAG = {
+    menunggu: ["wait", "Menunggu"], aktif: ["paid", "Aktif"], selesai: ["idle", "Selesai"], lunas: ["paid", "Lunas"]
+  };
+  const statusTag = (s) => { const [c, t] = STATUS_TAG[s] || ["idle", s]; return `<span class="tag ${c}">${esc(t)}</span>`; };
+
+  function roomOptions(selected, onlyFree) {
+    return ROOMS.map(r => {
+      const full = isOccupied(r.no);
+      const label = `Kamar ${r.no} · ${rupiah(r.price)}${onlyFree ? (full ? " · terisi" : " · tersedia") : ""}`;
+      const dis = onlyFree && full ? " disabled" : "";
+      return `<option value="${r.no}"${r.no === selected ? " selected" : ""}${dis}>${esc(label)}</option>`;
+    }).join("");
+  }
+
+  function setMsg(form, text, ok) {
+    const m = form.querySelector(".msg");
+    m.textContent = text; m.className = "msg " + (ok ? "ok" : "err");
+  }
+  function busy(btn, on, label) {
+    btn.disabled = on;
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.textContent = on ? "Menyimpan..." : btn.dataset.label;
+  }
+
+  /* ---------- Views ---------- */
+  function viewHome() {
+    return `
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Pengelolaan kos · Sejak 2019</div>
+          <h1>Kos rapi.<br><em>Sewa dan bayar</em> tanpa ribet.</h1>
+          <p class="lead">Cek kamar yang masih kosong, ajukan sewa dari HP, dan kirim bukti bayar tanpa harus datang ke kantor pengelola.</p>
+          <div class="actions">
+            <a href="#/kamar" class="btn">Lihat kamar</a>
+            <a href="#/bayar" class="btn btn-ghost">Bayar sewa</a>
+          </div>
+        </div>
+        <aside class="glance">
+          <h3>Kondisi kos saat ini</h3>
+          <div class="row"><span>Kamar terisi</span><b>${occupiedCount()}/${ROOMS.length}</b></div>
+          <div class="row"><span>Kamar kosong</span><b>${ROOMS.length - occupiedCount()}</b></div>
+          <div class="row"><span>Harga mulai</span><b>${rupiah(Math.min(...ROOMS.map(r => r.price))).replace("Rp ", "")}</b></div>
+          <p class="note">Data ini diperbarui otomatis. Kamar yang sudah terisi tidak bisa diajukan lagi.</p>
+        </aside>
+      </div>
+    </header>
+    <section class="block">
+      <div class="wrap">
+        <div class="eyebrow">Cara kerjanya</div>
+        <h2 style="font-size:clamp(30px,4vw,44px);margin-top:10px;">Tiga langkah, tanpa antre</h2>
+        <div class="features">
+          <div class="feature"><div class="ico">1</div><h3>Pilih kamar kosong</h3><p>Lihat fasilitas dan harga tiap kamar. Yang sudah terisi langsung terlihat.</p></div>
+          <div class="feature"><div class="ico">2</div><h3>Ajukan sewa online</h3><p>Isi nama, nomor WhatsApp, dan bulan mulai. Pengelola akan menghubungi kamu.</p></div>
+          <div class="feature"><div class="ico">3</div><h3>Kirim bukti bayar</h3><p>Pilih metode bayar, isi nominal, lalu admin menandai lunas setelah dicek.</p></div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function viewKamar() {
+    return `
+    <div class="wrap">
+      <div class="page-head">
+        <div class="crumbs"><a href="#/">Beranda</a> / Kamar</div>
+        <h1>Daftar kamar</h1>
+        <p>Status kamar diperbarui langsung. Pilih kamar yang tersedia untuk mengajukan sewa.</p>
+      </div>
+      <div class="rooms">
+        ${ROOMS.map(r => {
+          const full = isOccupied(r.no);
+          return `
+          <article class="room">
+            <div class="room-top">
+              <div><h3>Kamar ${r.no}</h3><div class="floor">${r.floor} · ${r.size}</div></div>
+              <span class="tag ${full ? "full" : "free"}">${full ? "Terisi" : "Tersedia"}</span>
+            </div>
+            <div class="price">${rupiah(r.price)} <small>/ bulan</small></div>
+            <div class="facil">${esc(r.facil)}</div>
+            ${full
+              ? `<button class="btn" disabled type="button">Sudah terisi</button>`
+              : `<a class="btn" href="#/sewa?room=${r.no}">Ajukan sewa</a>`}
+          </article>`;
+        }).join("")}
+      </div>
+    </div>
+    <div style="height:72px"></div>`;
+  }
+
+  function viewSewa(params) {
+    const pre = params.get("room");
+    const start = roomOf(pre) && !isOccupied(pre) ? pre : "";
+    return `
+    <div class="wrap">
+      <div class="page-head">
+        <div class="crumbs"><a href="#/">Beranda</a> / Ajukan sewa</div>
+        <h1>Ajukan sewa kamar</h1>
+        <p>Isi data di bawah. Pengelola akan menghubungi kamu lewat WhatsApp untuk konfirmasi dan serah terima kunci.</p>
+      </div>
+      <div class="split" style="margin-bottom:72px;">
+        <div class="side-note">
+          <h3>Yang perlu disiapkan</h3>
+          <ol>
+            <li>Nama sesuai KTP</li>
+            <li>Nomor WhatsApp yang aktif</li>
+            <li>Bulan mulai menyewa</li>
+          </ol>
+          <p style="margin-top:18px;">Pembayaran sewa pertama dilakukan setelah pengajuan dikonfirmasi, lewat halaman <a class="link-out" href="#/bayar">Bayar sewa</a>.</p>
+        </div>
+        <div class="card-form">
+          <form id="sewaForm" novalidate>
+            <div class="row2">
+              <div class="field"><label for="sName">Nama lengkap</label><input id="sName" name="name" maxlength="60" placeholder="Nama sesuai KTP" value="${isCustomer ? esc(CUSTOMER.name) : ""}"></div>
+              <div class="field"><label for="sPhone">Nomor WhatsApp</label><input id="sPhone" name="phone" maxlength="20" placeholder="08xxxxxxxxxx" type="tel" value="${isCustomer ? CUSTOMER.phone : ""}"></div>
+            </div>
+            <div class="field"><label for="sRoom">Pilih kamar</label><select id="sRoom" name="room">${roomOptions(start, true)}</select></div>
+            <div class="price-line" id="sPrice">Harga sewa per bulan: <b>${start ? rupiah(roomOf(start).price) : "pilih kamar dulu"}</b></div>
+            <div class="field"><label for="sMonth">Mulai sewa</label><input id="sMonth" name="month" type="month" value="${thisMonth()}"></div>
+            <button type="submit" class="btn btn-block" data-submit>Kirim pengajuan</button>
+            <div class="msg" aria-live="polite"></div>
+          </form>
+          <div class="done hidden" id="sewaDone">
+            <h2>Pengajuan terkirim</h2>
+            <p id="sewaDoneText"></p>
+            <a href="#/kamar" class="btn btn-ghost">Lihat kamar lain</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function viewBayar() {
+    const first = ROOMS[0];
+    return `
+    <div class="wrap">
+      <div class="page-head">
+        <div class="crumbs"><a href="#/">Beranda</a> / Bayar sewa</div>
+        <h1>Kirim bukti bayar</h1>
+        <p>Sudah transfer atau bayar tunai ke pengelola? Catat di sini. Admin akan mengecek dan menandai lunas.</p>
+      </div>
+      <div class="split" style="margin-bottom:72px;">
+        <div class="side-note">
+          <h3>Cara bayar</h3>
+          <ol>
+            <li>Transfer ke rekening BCA 123 456 7890 a.n. Kosanku, atau scan QRIS.</li>
+            <li>Isi form ini dengan nominal dan bulan yang dibayar.</li>
+            <li>Status akan berubah jadi <b>Lunas</b> setelah dicek admin.</li>
+          </ol>
+        </div>
+        <div class="card-form">
+          <form id="bayarForm" novalidate>
+            <div class="row2">
+              <div class="field"><label for="pName">Nama lengkap</label><input id="pName" name="name" maxlength="60" placeholder="Nama penyewa" value="${isCustomer ? esc(CUSTOMER.name) : ""}"></div>
+              <div class="field"><label for="pPhone">Nomor WhatsApp</label><input id="pPhone" name="phone" maxlength="20" placeholder="08xxxxxxxxxx" type="tel" value="${isCustomer ? CUSTOMER.phone : ""}"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="pRoom">Kamar</label><select id="pRoom" name="room">${roomOptions(first.no, false)}</select></div>
+              <div class="field"><label for="pMonth">Bulan yang dibayar</label><input id="pMonth" name="month" type="month" value="${thisMonth()}"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="pAmount">Nominal (Rp)</label><input id="pAmount" name="amount" type="number" min="1" step="1000" value="${first.price}"></div>
+              <div class="field"><label for="pMethod">Metode</label><select id="pMethod" name="method">${METHODS.map(m => `<option>${esc(m)}</option>`).join("")}</select></div>
+            </div>
+            <button type="submit" class="btn btn-block" data-submit>Kirim catatan bayar</button>
+            <div class="msg" aria-live="polite"></div>
+          </form>
+          <div class="done hidden" id="bayarDone">
+            <h2>Catatan terkirim</h2>
+            <p id="bayarDoneText"></p>
+            <a href="#/" class="btn btn-ghost">Kembali ke beranda</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function viewAkun() {
+    if (!isCustomer) {
+      return `
+      <div class="wrap">
+        <div class="login">
+          <div class="eyebrow">Akun penyewa</div>
+          <h2>Masuk</h2>
+          <p>Lihat pengajuan sewa dan pembayaran yang sudah kamu kirim.</p>
+          <form id="custLoginForm" novalidate>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="username" placeholder="nama@email.com"></div>
+            <div class="field"><label for="cPass">Password</label><input id="cPass" type="password" autocomplete="current-password"></div>
+            <button type="submit" class="btn btn-block">Masuk</button>
+            <div class="msg" aria-live="polite"></div>
+          </form>
+          <p style="font-size:13px;color:var(--muted);margin-top:18px;">Belum punya akun? Kamu tetap bisa <a class="link-out" href="#/sewa">ajukan sewa</a> tanpa login.</p>
+        </div>
+      </div>`;
+    }
+    const mine = records.filter(r => myKeys.includes(r.created_at))
+      .sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+    return `
+    <div class="wrap">
+      <div class="admin-top">
+        <div><div class="eyebrow">Akun penyewa</div><h1>Halo, ${esc(CUSTOMER.name.split(" ")[0])}</h1></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#/sewa" class="btn btn-sm">Ajukan sewa</a>
+          <a href="#/bayar" class="btn btn-sm btn-ghost">Bayar sewa</a>
+          <button class="btn btn-ghost btn-sm" data-logout-cust type="button">Keluar</button>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:8px;">
+        <div class="panel-head"><h2>Riwayat saya</h2><p>Pengajuan dan pembayaran yang kamu kirim dari akun ini.</p></div>
+        <table>
+          <thead><tr><th>Jenis</th><th>Kamar</th><th>Bulan</th><th>Nominal</th><th>Status</th><th>Dikirim</th></tr></thead>
+          <tbody>${mine.length ? mine.map(r => `<tr>
+            <td>${r.kind === "sewa" ? "Pengajuan sewa" : "Pembayaran"}</td>
+            <td><b>${esc(r.room)}</b></td><td>${esc(monthLabel(r.month))}</td><td>${rupiah(r.amount)}</td>
+            <td>${statusTag(r.status)}</td><td>${esc(dateLabel(r.created_at))}</td></tr>`).join("")
+            : `<tr><td colspan="6" class="empty">Belum ada riwayat. Ajukan sewa atau catat pembayaran untuk mulai.</td></tr>`}</tbody>
+        </table>
+      </div>
+      <p class="footnote">Status diperbarui otomatis saat pengelola mengecek.</p>
+    </div>`;
+  }
+
+  function viewAdminLogin() {
+    return `
+    <div class="wrap">
+      <div class="login">
+        <div class="eyebrow">Area pengelola</div>
+        <h2>Masuk</h2>
+        <p>Khusus pengelola kos untuk mengatur sewa dan menandai pembayaran.</p>
+        <form id="loginForm" novalidate>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@kosanku.id"></div>
+          <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+          <button type="submit" class="btn btn-block">Masuk</button>
+          <div class="msg" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>`;
+  }
+
+  function viewAdminDashboard() {
+    const month = thisMonth();
+    const sewa = records.filter(r => r.kind === "sewa").sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+    const bayar = records.filter(r => r.kind === "bayar").sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+    const pendingSewa = sewa.filter(r => r.status === "menunggu").length;
+    const pendingBayar = bayar.filter(r => r.status === "menunggu").length;
+    const income = bayar.filter(r => r.status === "lunas" && r.month === month).reduce((s, r) => s + Number(r.amount || 0), 0);
+
+    const sewaAction = (r) => {
+      if (r.status === "menunggu") return `<button class="btn btn-sm" data-act="terima" data-id="${esc(r.__backendId)}" type="button">Terima</button>`;
+      if (r.status === "aktif") return `<button class="btn btn-sm btn-ghost" data-act="selesai" data-id="${esc(r.__backendId)}" type="button">Selesai sewa</button>`;
+      return "";
+    };
+    const bayarAction = (r) => r.status === "menunggu"
+      ? `<button class="btn btn-sm" data-act="lunas" data-id="${esc(r.__backendId)}" type="button">Tandai lunas</button>` : "";
+
+    return `
+    <div class="wrap">
+      <div class="admin-top">
+        <div><div class="eyebrow">Dashboard pengelola</div><h1>Ringkasan kos</h1></div>
+        <button class="btn btn-ghost btn-sm" data-logout type="button">Keluar</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">${occupiedCount()}/${ROOMS.length}</div><div class="l">Kamar terisi</div></div>
+        <div class="stat"><div class="n">${pendingSewa}</div><div class="l">Pengajuan sewa menunggu</div></div>
+        <div class="stat"><div class="n">${pendingBayar}</div><div class="l">Bayar belum dicek</div></div>
+        <div class="stat"><div class="n">${esc(rupiah(income).replace("Rp ", "Rp "))}</div><div class="l">Terkumpul bulan ini</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Pengajuan sewa</h2><p>Terima pengajuan untuk mengisi kamar.</p></div>
+        <table>
+          <thead><tr><th>Kamar</th><th>Mulai</th><th>Harga</th><th>Status</th><th>Masuk</th><th></th></tr></thead>
+          <tbody>${sewa.length ? sewa.map(r => `<tr>
+            <td><b>${esc(r.room)}</b></td><td>${esc(monthLabel(r.month))}</td><td>${rupiah(r.amount)}</td>
+            <td>${statusTag(r.status)}</td><td>${esc(dateLabel(r.created_at))}</td><td>${sewaAction(r)}</td></tr>`).join("")
+            : `<tr><td colspan="6" class="empty">Belum ada pengajuan sewa.</td></tr>`}</tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Catatan pembayaran</h2><p>Tandai lunas setelah transfer atau tunai diterima.</p></div>
+        <table>
+          <thead><tr><th>Kamar</th><th>Bulan</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Masuk</th><th></th></tr></thead>
+          <tbody>${bayar.length ? bayar.map(r => `<tr>
+            <td><b>${esc(r.room)}</b></td><td>${esc(monthLabel(r.month))}</td><td>${rupiah(r.amount)}</td>
+            <td>${esc(r.method)}</td><td>${statusTag(r.status)}</td><td>${esc(dateLabel(r.created_at))}</td><td>${bayarAction(r)}</td></tr>`).join("")
+            : `<tr><td colspan="7" class="empty">Belum ada catatan pembayaran.</td></tr>`}</tbody>
+        </table>
+      </div>
+      <p class="footnote">Nama dan nomor penyewa tidak ditampilkan di sini. Pengelola melihat data lengkapnya lewat tombol Data di editor.</p>
+    </div>`;
+  }
+
+  const views = {
+    "/": viewHome,
+    "/kamar": viewKamar,
+    "/sewa": viewSewa,
+    "/bayar": viewBayar,
+    "/akun": viewAkun,
+    "/admin": () => isAdmin ? viewAdminDashboard() : viewAdminLogin()
+  };
+  const titles = { "/": "Sunday Residence · Pengelolaan Kos", "/kamar": "Kamar · Kosanku", "/sewa": "Ajukan sewa · Kosanku", "/bayar": "Bayar sewa · Kosanku", "/akun": "Akun · Sunday Residence", "/admin": "Admin · Kosanku" };
+
+  function parseHash() {
+    const raw = location.hash.replace(/^#/, "") || "/";
+    const [path, q] = raw.split("?");
+    return { path: views[path] ? path : "/", params: new URLSearchParams(q || "") };
+  }
+
+  function render() {
+    const { path, params } = parseHash();
+    route = path;
+    app.innerHTML = `<div class="page">${path === "/sewa" ? viewSewa(params) : views[path](params)}</div>`;
+    document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === route));
+    document.title = titles[route];
+    window.scrollTo(0, 0);
+  }
+
+  /* Update only the room pickers, so typed input is not lost */
+  function refreshPickers() {
+    const s = document.getElementById("sRoom");
+    if (s) { const v = s.value; s.innerHTML = roomOptions(v, true); if (!s.value || isOccupied(v)) s.value = ROOMS.find(r => !isOccupied(r.no))?.no || ""; updateSewaPrice(); }
+    const p = document.getElementById("pRoom");
+    if (p) { const v = p.value; p.innerHTML = roomOptions(v, false); }
+  }
+  function updateSewaPrice() {
+    const el = document.getElementById("sPrice");
+    const room = roomOf(document.getElementById("sRoom")?.value);
+    if (el) el.innerHTML = `Harga sewa per bulan: <b>${room ? rupiah(room.price) : "pilih kamar dulu"}</b>`;
+  }
+
+  /* ---------- Events (delegated, so re-rendering is safe) ---------- */
+  app.addEventListener("change", (e) => {
+    if (e.target.id === "pRoom") {
+      const room = roomOf(e.target.value);
+      const amt = document.getElementById("pAmount");
+      if (room && amt) amt.value = room.price;
+    }
+    if (e.target.id === "sRoom") updateSewaPrice();
+  });
+
+  app.addEventListener("click", async (e) => {
+    if (e.target.closest("[data-logout]")) { isAdmin = false; render(); return; }
+    if (e.target.closest("[data-logout-cust]")) { isCustomer = false; render(); return; }
+    const btn = e.target.closest("[data-act]");
+    if (!btn || btn.disabled || !window.dataSdk) return;
+    const rec = records.find(r => r.__backendId === btn.dataset.id);
+    if (!rec) return;
+    const next = { ...rec };
+    if (btn.dataset.act === "terima") next.status = "aktif";
+    if (btn.dataset.act === "selesai") next.status = "selesai";
+    if (btn.dataset.act === "lunas") next.status = "lunas";
+    btn.disabled = true; btn.textContent = "Menyimpan...";
+    const res = await window.dataSdk.update(next);
+    if (!res.isOk) { btn.disabled = false; btn.textContent = "Gagal, coba lagi"; }
+  });
+
+  app.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector("[data-submit]");
+
+    if (form.id === "custLoginForm") {
+      const email = document.getElementById("cEmail").value.trim().toLowerCase();
+      const pw = document.getElementById("cPass").value.trim();
+      if (email === CUSTOMER.email && pw === CUSTOMER.password) { isCustomer = true; render(); }
+      else setMsg(form, "Email atau password tidak cocok. Cek lagi, lalu coba masuk.", false);
+      return;
+    }
+
+    if (form.id === "loginForm") {
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const pw = document.getElementById("password").value.trim();
+      if (email === ADMIN.email && pw === ADMIN.password) {
+        isAdmin = true; render();
+      } else {
+        setMsg(form, "Email atau password tidak cocok. Cek lagi, lalu coba masuk.", false);
+      }
+      return;
+    }
+
+    if (form.id === "sewaForm") {
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const room = roomOf(form.room.value);
+      const month = form.month.value;
+      if (!name) return setMsg(form, "Isi nama dulu ya.", false);
+      if (!phoneOk(phone)) return setMsg(form, "Nomor WhatsApp belum valid.", false);
+      if (!room) return setMsg(form, "Pilih kamar yang tersedia.", false);
+      if (isOccupied(room.no)) { refreshPickers(); return setMsg(form, "Kamar itu baru saja terisi. Pilih kamar lain.", false); }
+      if (!monthOk(month)) return setMsg(form, "Pilih bulan mulai sewa.", false);
+      if (!window.dataSdk) return setMsg(form, "Form belum tersambung. Coba muat ulang halaman.", false);
+
+      busy(btn, true);
+      const createdAt = new Date().toISOString();
+      const res = await window.dataSdk.create({
+        kind: "sewa", name, phone, room: room.no, month, amount: room.price,
+        method: "-", status: "menunggu", created_at: createdAt
+      });
+      busy(btn, false);
+      if (!res.isOk) return setMsg(form, "Pengajuan belum tersimpan. Coba lagi sebentar.", false);
+      if (isCustomer) myKeys.push(createdAt);
+      document.getElementById("sewaDoneText").textContent =
+        `${name}, pengajuan Kamar ${room.no} mulai ${monthLabel(month)} sudah kami terima. Pengelola akan menghubungi ${phone} untuk konfirmasi.`;
+      form.classList.add("hidden");
+      document.getElementById("sewaDone").classList.remove("hidden");
+      return;
+    }
+
+    if (form.id === "bayarForm") {
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const room = roomOf(form.room.value);
+      const month = form.month.value;
+      const amount = Math.round(Number(form.amount.value));
+      const method = form.method.value;
+      if (!name) return setMsg(form, "Isi nama dulu ya.", false);
+      if (!phoneOk(phone)) return setMsg(form, "Nomor WhatsApp belum valid.", false);
+      if (!room) return setMsg(form, "Pilih kamar.", false);
+      if (!monthOk(month)) return setMsg(form, "Pilih bulan yang dibayar.", false);
+      if (!(amount > 0)) return setMsg(form, "Nominal harus lebih dari nol.", false);
+      if (!window.dataSdk) return setMsg(form, "Form belum tersambung. Coba muat ulang halaman.", false);
+
+      busy(btn, true);
+      const createdAt = new Date().toISOString();
+      const res = await window.dataSdk.create({
+        kind: "bayar", name, phone, room: room.no, month, amount,
+        method, status: "menunggu", created_at: createdAt
+      });
+      busy(btn, false);
+      if (!res.isOk) return setMsg(form, "Catatan belum tersimpan. Coba lagi sebentar.", false);
+      if (isCustomer) myKeys.push(createdAt);
+      document.getElementById("bayarDoneText").textContent =
+        `Pembayaran ${rupiah(amount)} untuk Kamar ${room.no} (${monthLabel(month)}) via ${method} sudah dicatat. Admin akan mengecek dan menandai lunas.`;
+      form.classList.add("hidden");
+      document.getElementById("bayarDone").classList.remove("hidden");
+    }
+  });
+
+  /* ---------- Data changes from the sheet ---------- */
+  const handler = {
+    onDataChanged(data) {
+      const list = Array.isArray(data) ? data : [];
+      const json = JSON.stringify(list);
+      if (json === lastJson) return;
+      lastJson = json;
+      records = list;
+      if (route === "/kamar" || route === "/admin" || route === "/" || route === "/akun") {
+        const scroll = window.scrollY;
+        render();
+        window.scrollTo(0, scroll);
+      } else {
+        refreshPickers();
+      }
+    }
+  };
+
+  window.addEventListener("hashchange", render);
+  render();
+  if (window.dataSdk) {
+    window.dataSdk.init(handler).then(res => {
+      if (!res.isOk) {
+        const m = document.querySelector(".msg");
+        if (m) { m.textContent = "Data belum bisa dimuat. Coba muat ulang halaman."; m.className = "msg err"; }
+      }
+    });
+  }
+})();
+</script>
+ </body>
+</html>
